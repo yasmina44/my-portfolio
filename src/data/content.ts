@@ -18,13 +18,15 @@ export const profile = {
   company: 'Luul Solutions',
   companyUrl: 'https://luulsolutions.com',
   location: 'London · Remote',
-  year: '2025',
+  year: '2025–2026',
+  about:
+    'Hello, I’m Yasmin Ahmed. I am a Frontend Developer passionate about building modern, responsive, and user-friendly web applications. I completed my Software Engineering training at Luul Solutions, where I gained practical experience by building real-world projects.\n\nI work with React, TypeScript, Tailwind CSS, and modern frontend tools to create clean, accessible, and high-performance digital experiences.',
 }
 
 export const projects: Project[] = [
   {
     title: 'Hospital Care Console',
-    year: '2025',
+    year: '2025–2026',
     role: 'Frontend Developer',
     summary:
       'A clear and practical interface for hospital staff to manage patient intake, ward status, and appointments with ease.',
@@ -32,7 +34,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Luul Client Portal',
-    year: '2025',
+    year: '2025–2026',
     role: 'Frontend Developer',
     summary:
       'A simple client portal where people can follow project progress, view files, and read updates in one place.',
@@ -40,7 +42,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Commerce Experience Kit',
-    year: '2025',
+    year: '2025–2026',
     role: 'UI Engineer',
     summary:
       'Reusable shopping UI patterns for product pages, cart, and checkout—built to work well on both mobile and desktop.',
@@ -48,7 +50,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Personal Portfolio',
-    year: '2025',
+    year: '2025–2026',
     role: 'Frontend Developer',
     summary:
       'My personal website built with React, TypeScript, and Tailwind CSS to showcase projects, skills, and contact details.',
@@ -56,7 +58,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Learning Dashboard',
-    year: '2025',
+    year: '2025–2026',
     role: 'Frontend Developer',
     summary:
       'A clean study dashboard for tracking courses, weekly goals, and learning progress across devices.',
@@ -68,22 +70,22 @@ export const hobbies: Hobby[] = [
   {
     title: 'UI Design',
     summary:
-      'I enjoy exploring layouts, fonts, and interface ideas that I can use in real frontend projects.',
+      'I enjoy exploring layouts, typography, and interface ideas that help me create better frontend experiences.',
   },
   {
     title: 'Photography',
     summary:
-      'I like taking portraits and city photos, especially in soft evening light with simple compositions.',
+      'I enjoy capturing portraits and city moments, focusing on light, details, and simple compositions.',
   },
   {
     title: 'Reading',
     summary:
-      'I read books about design, personal growth, and stories that keep me curious beyond coding.',
+      'I read about design, technology, personal growth, and stories that inspire curiosity.',
   },
   {
     title: 'Walking & Travel',
     summary:
-      'I love visiting new places, noticing small details, and taking walks to refresh my mind.',
+      'I enjoy exploring new places, discovering details around me, and finding inspiration through travel.',
   },
 ]
 

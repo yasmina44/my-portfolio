@@ -1,31 +1,19 @@
-@import 'tailwindcss';
-
-@theme {
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
-
-  --color-ink: #0c1a24;
-  --color-ink-soft: #4a5d6a;
-  --color-cloud: #f4f7fa;
-  --color-mist: #e8eef3;
-  --color-navy: #143047;
-  --color-sky: #3d7ea6;
-  --color-sky-deep: #2a5f80;
-  --color-warm: #d9b48a;
-  --color-line: #d0dae3;
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: dark;
   }
 
   body {
     margin: 0;
     min-height: 100svh;
-    font-family: var(--font-sans);
-    color: var(--color-ink);
-    background: var(--color-cloud);
+    font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    color: #d7e2ea;
+    background: #070b10;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -35,57 +23,74 @@
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--color-sky) 30%, white);
-    color: var(--color-ink);
+    background: rgba(94, 194, 183, 0.35);
+    color: #070b10;
   }
 }
 
 @layer utilities {
-  .font-display {
-    font-family: var(--font-display);
-  }
-
   .text-balance {
     text-wrap: balance;
   }
 
-  .reveal {
-    animation: rise-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  .hero-dark {
+    background:
+      radial-gradient(ellipse 90% 70% at 100% 0%, rgba(94, 194, 183, 0.18), transparent 50%),
+      radial-gradient(ellipse 60% 50% at 0% 100%, rgba(216, 184, 150, 0.12), transparent 45%),
+      linear-gradient(165deg, #0a1017 0%, #070b10 55%, #0c141c 100%);
   }
 
-  .reveal-delay-1 {
-    animation-delay: 0.1s;
+  .section-dark {
+    background:
+      radial-gradient(ellipse 70% 45% at 0% 0%, rgba(94, 194, 183, 0.08), transparent 50%),
+      #070b10;
   }
 
-  .reveal-delay-2 {
-    animation-delay: 0.2s;
+  .section-dark-alt {
+    background:
+      radial-gradient(ellipse 60% 50% at 100% 20%, rgba(216, 184, 150, 0.07), transparent 50%),
+      linear-gradient(180deg, #0b1219 0%, #070b10 100%);
   }
 
-  .reveal-delay-3 {
-    animation-delay: 0.3s;
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    pointer-events: none;
   }
-}
 
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
+  .link-line {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    transition: background-size 0.3s ease, color 0.3s ease;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  .link-line:hover {
+    background-size: 100% 1px;
+  }
+
+  .btn-press {
+    transition: background-color 0.25s ease, border-color 0.25s ease,
+      color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .field-input {
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .field-input:focus {
+    border-color: rgba(94, 194, 183, 0.5);
+    box-shadow: 0 0 0 3px rgba(94, 194, 183, 0.12);
+  }
+
+  .skill-chip:hover {
+    color: #d7e2ea;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .reveal,
-  .reveal-delay-1,
-  .reveal-delay-2,
-  .reveal-delay-3 {
-    animation: none !important;
   }
 }

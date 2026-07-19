@@ -1,39 +1,80 @@
-export function Hero() {
-  return (
-    <section id="top" className="relative isolate min-h-svh overflow-hidden">
-      <img
-        src="/yasmin.png"
-        alt="Yasmin Ahmed"
-        className="absolute inset-0 h-full w-full object-cover object-[center_20%]"
-      />
-      <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/70 to-ink/25" />
-      <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-ink/30" />
+import { motion, useReducedMotion } from 'framer-motion'
+import type { ProfileData } from '../lib/api'
+import {
+  buttonHover,
+  buttonTap,
+  easeOut,
+  fadeUp,
+  snappy,
+  staggerContainer,
+} from '../lib/motion'
 
-      <div className="relative z-10 mx-auto flex min-h-[calc(100svh-4.25rem)] max-w-6xl flex-col justify-end px-5 pt-16 pb-14 sm:px-8 sm:pb-20">
-        <p className="reveal font-display text-5xl leading-none font-semibold tracking-tight text-white sm:text-6xl lg:text-7xl">
-          Yasmin Ahmed
-        </p>
-        <h1 className="reveal reveal-delay-1 mt-5 max-w-xl font-display text-2xl leading-snug font-semibold text-white/95 sm:text-3xl">
-          Frontend Developer · 2025
-        </h1>
-        <p className="reveal reveal-delay-2 mt-4 max-w-lg text-base leading-relaxed text-white/80 sm:text-lg">
-          I build clean, modern, and user-friendly websites using React,
-          TypeScript, and Tailwind CSS.
-        </p>
-        <div className="reveal reveal-delay-3 mt-8 flex flex-wrap items-center gap-4">
-          <a
-            href="#projects"
-            className="rounded-md bg-white px-5 py-3 text-sm font-semibold text-ink transition hover:bg-mist"
+type HeroProps = {
+  profile: ProfileData
+}
+
+export function Hero({ profile }: HeroProps) {
+  const reduceMotion = useReducedMotion()
+
+  return (
+    <section id="top" className="hero-dark relative isolate min-h-svh overflow-hidden">
+      <div className="grain absolute inset-0 opacity-[0.04]" />
+
+      <div className="relative z-10 mx-auto flex min-h-svh max-w-6xl items-center px-5 pt-28 pb-16 sm:px-8 sm:pb-20 lg:pt-20">
+        <motion.div
+          variants={reduceMotion ? undefined : staggerContainer}
+          initial={reduceMotion ? false : 'hidden'}
+          animate="visible"
+          className="max-w-2xl"
+        >
+          <motion.p
+            variants={reduceMotion ? undefined : fadeUp}
+            transition={{ duration: 0.5, ease: easeOut }}
+            className="text-xs font-semibold tracking-[0.32em] text-teal uppercase"
           >
-            View My Projects
-          </a>
-          <a
-            href="#contact"
-            className="text-sm font-semibold text-white underline decoration-white/40 underline-offset-4 transition hover:decoration-white"
+            {profile.role} · {profile.year}
+          </motion.p>
+          <motion.h1
+            variants={reduceMotion ? undefined : fadeUp}
+            transition={{ duration: 0.55, ease: easeOut }}
+            className="mt-5 font-display text-6xl leading-[0.92] font-semibold tracking-brand text-fog sm:text-7xl lg:text-[5.5rem]"
           >
-            Contact Me
-          </a>
-        </div>
+            Yasmin
+            <span className="mt-1 block text-sand italic">Ahmed</span>
+          </motion.h1>
+          <motion.p
+            variants={reduceMotion ? undefined : fadeUp}
+            transition={{ duration: 0.5, ease: easeOut }}
+            className="mt-6 max-w-md text-base leading-relaxed text-mute sm:text-lg"
+          >
+            I craft elegant, modern interfaces with React, TypeScript, and
+            Tailwind CSS — calm visuals, clear structure, beautiful details.
+          </motion.p>
+          <motion.div
+            variants={reduceMotion ? undefined : fadeUp}
+            transition={{ duration: 0.5, ease: easeOut }}
+            className="mt-9 flex flex-wrap items-center gap-3 sm:mt-10 sm:gap-4"
+          >
+            <motion.a
+              href="#projects"
+              whileHover={reduceMotion ? undefined : buttonHover}
+              whileTap={reduceMotion ? undefined : buttonTap}
+              transition={snappy}
+              className="btn-press rounded-md bg-fog px-6 py-3.5 text-sm font-semibold text-void shadow-glow transition-colors hover:bg-teal"
+            >
+              Explore projects
+            </motion.a>
+            <motion.a
+              href="#profile"
+              whileHover={reduceMotion ? undefined : buttonHover}
+              whileTap={reduceMotion ? undefined : buttonTap}
+              transition={snappy}
+              className="btn-press rounded-md border border-edge px-6 py-3.5 text-sm font-semibold text-fog transition-colors hover:border-teal/50 hover:text-teal"
+            >
+              About me
+            </motion.a>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   )
