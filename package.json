@@ -5,7 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:frontend": "vite --port 3000 --host 127.0.0.1",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:all": "bash ./start-dev.sh",
+    "seed": "npm run seed --prefix backend",
     "build": "tsc -b && vite build",
+    "build:backend": "npm run build --prefix backend",
     "lint": "oxlint",
     "preview": "vite preview"
   },
